@@ -1,0 +1,27 @@
+- name: Setup systems
+  hosts: servers
+  become: true
+
+  tasks:
+    - name: Upgrade dist
+      become: true
+      ansible.builtin.apt:
+        upgrade: dist
+      tags:
+        - upgrade
+
+    - name: Install docker
+      ansible.builtin.include_role:
+        name: docker
+        apply:
+          tags: docker
+      tags:
+        - docker
+
+    - name: Install and start tailscale
+      ansible.builtin.include_role:
+        name: tailscale
+        apply:
+          tags: tailscale
+      tags:
+        - tailscale

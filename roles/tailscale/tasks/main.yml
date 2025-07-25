@@ -1,0 +1,22 @@
+- name: Copy tailscale GPG key
+  ansible.builtin.copy:
+    src: files/tailscale.gpg
+    dest: /usr/share/keyrings/tailscale-archive-keyring.gpg
+    mode: '0644'
+
+- name: Add tailscale repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/ubuntu noble main"
+
+- name: Install tailscale
+  ansible.builtin.apt:
+    update_cache: true
+    pkg:
+      - tailscale
+
+- name: Start tailscale
+  changed_when: false
+  ansible.builtin.shell: |
+    tailscale up --auth-key {{ tailscale_auth_key }} --reset
+  args:
+    executable: /bin/bash
