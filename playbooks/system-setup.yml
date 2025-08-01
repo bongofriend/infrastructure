@@ -10,14 +10,6 @@
       tags:
         - upgrade
 
-    - name: Install docker
-      ansible.builtin.include_role:
-        name: docker
-        apply:
-          tags: docker
-      tags:
-        - docker
-
     - name: Install and start tailscale
       ansible.builtin.include_role:
         name: tailscale

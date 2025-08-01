@@ -1,3 +1,4 @@
 [servers]
 bongo-primary
 bongo-secondary
+bongo-teritary
