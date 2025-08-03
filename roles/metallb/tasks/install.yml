@@ -1,0 +1,24 @@
+- name: Add Helm repository for metallb
+  kubernetes.core.helm_repository:
+    name: metallb
+    repo_url: https://metallb.github.io/metallb
+
+- name: Install metallb on cluster
+  kubernetes.core.helm:
+    release_name: metallb
+    chart_ref: metallb/metallb
+    chart_version: "{{ metallb_version }}"
+    release_namespace: "{{ metallb_namespace }}"
+    create_namespace: true
+    # Required because of duplicate mapping in cluster
+    values:
+      controller:
+        ports:
+          metrics:
+            name: monitoring-controller
+
+      speaker:
+        ports:
+          metrics:
+            name: monitoring-speaker
+

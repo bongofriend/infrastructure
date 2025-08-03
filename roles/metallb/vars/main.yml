@@ -1,0 +1,7 @@
+metallb_public_pool:
+  name: public-pool
+  address: 192.168.2.233/32
+
+metallb_private_pool:
+  name: private-pool
+  address: 192.168.2.234/32

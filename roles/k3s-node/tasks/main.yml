@@ -1,0 +1,36 @@
+- name: Create k3s working directory
+  ansible.builtin.file:
+    path: "{{ k3s_nodes_working_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Copy k3s installation script
+  ansible.builtin.copy:
+    src: files/k3s_install.sh
+    dest: "{{ k3s_nodes_working_dir }}/k3s_install.sh"
+    owner: root
+    group: root
+    mode: '0711'
+
+- name: Install packages required for Helm
+  ansible.builtin.apt:
+    pkg:
+      - apt-transport-https
+
+- name: Add Helm keyring
+  ansible.builtin.copy:
+    src: files/helm.asc
+    dest: /etc/apt/keyrings/helm.asc
+    mode: '0755'
+
+- name: Add Helm APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/helm.asc] https://baltocdn.com/helm/stable/debian/ all main"
+
+- name: Install Helm
+  ansible.builtin.apt:
+    update_cache: true
+    pkg:
+      - "helm={{ k3s_nodes_helm_version }}"

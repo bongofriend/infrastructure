@@ -1,0 +1,36 @@
+- name: Setup k3s cluster
+  hosts: k3s_nodes
+  become: true
+  tasks:
+    - name: Include k3s node setup
+      ansible.builtin.include_role:
+        name: k3s-node
+        apply:
+          tags: prepare_k3s_node
+      tags:
+        - prepare_k3s_node
+
+    - name: Init k3s server
+      changed_when: false
+      become: true
+      when: k3s_nodes_server_ip == system_ip
+      ansible.builtin.command:
+        "sh {{ k3s_nodes_working_dir }}/k3s_install.sh server {{ k3s_nodes_server_args | join(' ') }}"
+      environment:
+        INSTALL_K3S_VERSION: "{{ k3s_nodes_version }}"
+        K3S_TOKEN: "{{ vault_k3s_token }}"
+      tags:
+        - setup_k3s_server
+
+    - name: Init k3s agents
+      when: system_ip in k3s_nodes_agent_ips
+      become: true
+      changed_when: false
+      ansible.builtin.command:
+        sh {{ k3s_nodes_working_dir }}/k3s_install.sh agent
+      environment:
+        INSTALL_K3S_VERSION: "{{ k3s_nodes_version }}"
+        K3S_TOKEN: "{{ vault_k3s_token }}"
+        K3S_URL: "https://{{ k3s_nodes_server_ip }}:6443"
+      tags:
+        - setup_k3s_agents

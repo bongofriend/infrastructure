@@ -1,0 +1,15 @@
+k3s_nodes_working_dir: /opt/k3s_server
+
+k3s_nodes_version: v1.33.3+k3s1
+
+k3s_nodes_server_ip: 192.168.2.53
+
+k3s_nodes_agent_ips:
+  - 192.168.2.177
+  - 192.168.2.180
+
+k3s_node_server_args:
+  - --disable=traefik
+  - --disable=servicelb
+
+k3s_nodes_helm_version: 3.18.4-1
