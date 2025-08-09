@@ -1,0 +1,29 @@
+- name: Stop keepalived systemd service
+  failed_when: false
+  ansible.builtin.systemd:
+    name: keepalived
+    state: stopped
+
+- name: Create keepalived directory
+  ansible.builtin.file:
+    path: /etc/keepalived
+    owner: root
+    group: root
+    mode: '0755'
+    state: directory
+
+- name: Render keepalived config
+  ansible.builtin.template:
+    src: templates/keepalived.conf.j2
+    dest: /etc/keepalived/keepalived.conf
+    mode: '0644'
+
+- name: Install keeplaived
+  ansible.builtin.apt:
+    pkg:
+      - "keepalived={{ keepalived_version }}"
+
+- name: Start keepalived systemd service
+  ansible.builtin.systemd:
+    name: keepalived
+    state: started

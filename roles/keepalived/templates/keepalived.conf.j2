@@ -1,0 +1,22 @@
+vrrp_instance {{ keepalived.vrrp_instance_name }} {
+    {% if system_ip == keepalived.master_ip %}
+state MASTER
+    priority 255
+    {% else %}
+    state BACKUP
+    priority {{ system_ip | split('.') | last }}
+    {% endif %}
+
+    interface {{ main_network_interface }}
+    virtual_router_id {{ keepalived.virtual_ip | split('.') | last }}
+    use_vmac
+
+    authentication {
+        auth_type PASS
+        auth_pass {{ keepalived.password }}
+    }
+
+    virtual_ipaddress {
+        {{ keepalived.virtual_ip }}
+    }
+}

@@ -13,3 +13,10 @@ k3s_node_server_args:
   - --disable=servicelb
 
 k3s_nodes_helm_version: 3.18.4-1
+
+keepalived:
+  vrrp_instance_name: k3s_cluster
+  password: "{{ vault_keepalived_password }}"
+  virtual_ip: 192.168.2.234
+  master_ip: "{{ k3s_nodes_server_ip }}"
+  participants: "{{ k3s_nodes_agent_ips }}"

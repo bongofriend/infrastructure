@@ -1,5 +1,0 @@
-- name: Setup metallb
-  hosts: k3s_server
-  become: true
-  roles:
-    - metallb

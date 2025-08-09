@@ -34,3 +34,11 @@
         K3S_URL: "https://{{ k3s_nodes_server_ip }}:6443"
       tags:
         - setup_k3s_agents
+
+    - name: Setup keepalived
+      ansible.builtin.include_role:
+        name: keepalived
+        apply:
+          tags: configure_keepalived
+      tags:
+        - configure_keepalived

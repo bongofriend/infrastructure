@@ -1,3 +1,5 @@
 ansible_become_password: "{{ vault_ansible_password }}"
 
-system_ip: "192.168.2.180"
+system_ip: 192.168.2.180
+
+main_network_interface: enp2s0
