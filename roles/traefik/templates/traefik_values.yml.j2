@@ -1,22 +1,16 @@
 entryPoints:
   websecure:
     address: ":443"
+  web:
+    address: ":80"
+
+service:
+  type: NodePort
 
 certificatesResolvers:
-  duckdns:
+  letsencrypt:
     acme:
       email: memiaslan1905@gmail.com
       storage: /data/acme.json
-      dnsChallenge:
-        provider: duckdns
-        propagation:
-          delayBeforeChecks: 60
-          disableANSChecks: true
-        resolvers:
-          - "1.1.1.1:53"
-          - "8.8.8.8:53"
-          - "100.100.100.100"
-
-env:
-  - name: DUCKDNS_TOKEN
-    value: "{{ vault_duckdns_token }}"
+      httpChallenge:
+        entryPoint: web

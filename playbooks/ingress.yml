@@ -1,12 +1,12 @@
-- name: Configure traefik
+- name: Configure ingress
   hosts: k3s_server
   become: true
   tasks:
     - name: Configure tailscale operator
       tags:
-        - setup_private_traefik
+        - setup_tailscale
       block:
-        - name: Add tailscale tttoperator Helm repository
+        - name: Add tailscale operator Helm repository
           kubernetes.core.helm_repository:
             name: tailscale
             repo_url: https://pkgs.tailscale.com/helmcharts
@@ -24,10 +24,10 @@
                 clientSecret: "{{ tailscale_config.client_secret }}"
 
         
-        - name: Configure private traefik
-          ansible.builtin.include_role:
-            name: traefik
-            apply:
-              tags: setup_traefik
-          tags:
-            - setup_traefik
+    - name: Configure traefik
+      ansible.builtin.include_role:
+        name: traefik
+        apply:
+          tags: setup_traefik
+      tags:
+        - setup_traefik

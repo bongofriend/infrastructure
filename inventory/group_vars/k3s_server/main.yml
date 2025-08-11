@@ -6,7 +6,7 @@ tailscale_config:
   client_secret: "{{ vault_tailscale_oauth_client_secret }}"
 
 traefik_config:
-  release_name: private-traefik
+  release_name: traefik
   chart_version: v37.0.0
-  namespace: private-traefik
+  namespace: traefik
   values_template: traefik_values.yml.j2
