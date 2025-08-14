@@ -10,3 +10,18 @@ traefik_config:
   chart_version: v37.0.0
   namespace: traefik
   values_template: traefik_values.yml.j2
+  pvc:
+    name: traefik-acme-pvc
+    namespace: traefik
+    storage: 1Gi
+
+sealed_secrets_config:
+  release_name: sealed-secrets
+  chart_version: 1.13.2-r2
+
+nfs_subdir_external_provisioner_config:
+  release_name: nfs-subdir-external-provisioner
+  chart_version: 4.0.2
+  nfs_server_ip: 192.168.2.180
+  path: /opt/data/nfs_share
+  namespace: kube-system

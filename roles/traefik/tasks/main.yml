@@ -3,6 +3,24 @@
     name: traefik
     repo_url: https://traefik.github.io/charts
 
+- name: Create PVC for traefik
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: "{{ traefik_config.pvc.name }}"
+        namespace: "{{ traefik_config.pvc.namespace }}"
+      spec:
+        accessModes:
+          - ReadWriteMany
+        resources:
+          requests:
+            storage: "{{ traefik_config.pvc.storage }}"
+        storageClassName: nfs-rws
+
+
 - name: Install Traefik CRDs
   kubernetes.core.k8s:
     state: present

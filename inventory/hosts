@@ -13,3 +13,6 @@ bongo-teritary
 [k3s_nodes:children]
 k3s_server
 k3s_agents
+
+[nfs_server]
+bongo-teritary

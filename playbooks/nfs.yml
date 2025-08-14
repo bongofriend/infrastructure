@@ -1,0 +1,36 @@
+- name: Setup NFS server
+  hosts: nfs_server
+  become: true
+
+  tasks:
+    - name: Install nfs-kernel-server
+      ansible.builtin.apt:
+        pkg:
+          - nfs-kernel-server
+        update_cache: true
+
+    - name: Create NFS directory
+      ansible.builtin.file:
+        path: "{{ nfs_share_path }}"
+        owner: nobody
+        group: nogroup
+        mode: '0777'
+        state: directory
+
+    - name: Write NFS config
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        line: "{{ nfs_share_path }} *(rw,sync,no_subtree_check,no_root_squash)"
+        create: true
+        mode: '0644'
+
+    - name: Export NFS share
+      changed_when: false
+      ansible.builtin.command:
+        exportfs -rav
+
+    - name: Enable nfs-server systemd service
+      ansible.builtin.systemd:
+        name: nfs-server
+        state: started
+  

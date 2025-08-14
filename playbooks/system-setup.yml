@@ -17,3 +17,10 @@
           tags: tailscale
       tags:
         - tailscale
+    
+    - name: Install nfs-common
+      ansible.builtin.apt:
+        pkg:
+          - nfs-common
+      tags:
+        - nfs_common

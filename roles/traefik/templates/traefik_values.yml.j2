@@ -7,10 +7,30 @@ entryPoints:
 service:
   type: NodePort
 
+deployment:
+  kind: DaemonSet
+
+env:
+  - name: CF_DNS_API_TOKEN
+    value: {{ vault_cloudflare_dns_api_token }}
+
 certificatesResolvers:
   letsencrypt:
     acme:
       email: memiaslan1905@gmail.com
-      storage: /data/acme.json
-      httpChallenge:
-        entryPoint: web
+      storage: /acme/acme.json
+      dnsChallenge:
+        provider: cloudflare
+        resolvers:
+              - "1.1.1.1:53"
+              - "8.8.8.8:53"
+        propagation:
+          delayBeforeChecks: 10
+
+persistence:
+  enabled: true
+  name: acme
+  existingClaim: {{ traefik_config.pvc.name }}
+  path: /acme
+  accessMode: ReadWriteMany
+  size: {{ traefik_config.pvc.storage }}
