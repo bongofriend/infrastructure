@@ -3,6 +3,15 @@
     name: traefik
     repo_url: https://traefik.github.io/charts
 
+- name: Create traefik namespace
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: "{{ traefik_config.namespace }}"
+
 - name: Create PVC for traefik
   kubernetes.core.k8s:
     state: present
@@ -18,7 +27,7 @@
         resources:
           requests:
             storage: "{{ traefik_config.pvc.storage }}"
-        storageClassName: nfs-rws
+        storageClassName: longhorn
 
 
 - name: Install Traefik CRDs
@@ -32,6 +41,5 @@
     chart_ref: traefik/traefik
     chart_version: "{{ traefik_config.chart_version }}"
     release_namespace: "{{ traefik_config.namespace }}"
-    create_namespace: true
     values: "{{ lookup('template', traefik_config.values_template ) | from_yaml }}"
     skip_crds: true

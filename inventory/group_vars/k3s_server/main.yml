@@ -25,3 +25,9 @@ nfs_subdir_external_provisioner_config:
   nfs_server_ip: 192.168.2.180
   path: /opt/data/nfs_share
   namespace: kube-system
+
+longhorn_config:
+  release_name: longhorn
+  chart_version: v1.9.1
+  namespace: longhorn
+  data_path: /opt/data

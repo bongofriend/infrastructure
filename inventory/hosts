@@ -4,11 +4,11 @@ bongo-secondary
 bongo-teritary
 
 [k3s_server]
-bongo-primary
+bongo-teritary
 
 [k3s_agents]
+bongo-primary
 bongo-secondary
-bongo-teritary
 
 [k3s_nodes:children]
 k3s_server

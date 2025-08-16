@@ -2,21 +2,22 @@ k3s_nodes_working_dir: /opt/k3s_server
 
 k3s_nodes_version: v1.33.3+k3s1
 
-k3s_nodes_server_ip: 192.168.2.53
+k3s_nodes_server_ip: 192.168.2.180
 
 k3s_nodes_agent_ips:
   - 192.168.2.177
-  - 192.168.2.180
+  - 192.168.2.53
 
-k3s_node_server_args:
+k3s_nodes_server_args:
   - --disable=traefik
   - --disable=servicelb
+  - --disable=local-storage
 
 k3s_nodes_helm_version: 3.18.4-1
 
 keepalived:
   vrrp_instance_name: k3s_cluster
   password: "{{ vault_keepalived_password }}"
-  virtual_ip: 192.168.2.234
+  virtual_ip: 192.168.2.240
   master_ip: "{{ k3s_nodes_server_ip }}"
   participants: "{{ k3s_nodes_agent_ips }}"

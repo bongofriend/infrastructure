@@ -39,6 +39,6 @@
       ansible.builtin.include_role:
         name: keepalived
         apply:
-          tags: configure_keepalived
+          tags: setup_keepalived
       tags:
-        - configure_keepalived
+        - setup_keepalived

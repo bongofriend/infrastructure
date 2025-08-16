@@ -1,6 +1,7 @@
 - name: Configure ingress
   hosts: k3s_server
   become: true
+  gather_facts: false
   tasks:
     - name: Configure tailscale operator
       tags:
