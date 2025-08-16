@@ -43,3 +43,13 @@
     release_namespace: "{{ traefik_config.namespace }}"
     values: "{{ lookup('template', traefik_config.values_template ) | from_yaml }}"
     skip_crds: true
+
+- name: Create service for dashboard
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'traefik_dashboard_service.yml.j2') | from_yaml }}"
+
+- name: Create ingress for dashboard
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'traefik_dashboard_ingress.yml.j2') | from_yaml }}"

@@ -10,6 +10,7 @@ traefik_config:
   chart_version: v37.0.0
   namespace: traefik
   values_template: traefik_values.yml.j2
+  dashboard_port: 9000
   pvc:
     name: traefik-acme-pvc
     namespace: traefik

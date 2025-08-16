@@ -11,6 +11,10 @@ ports:
   websecure:
     port: 443
     nodePort: 32038
+  traefik:
+    port: {{ traefik_config.dashboard_port }}
+    export: true
+    protocol: TCP
  
 service:
   type: NodePort
@@ -34,7 +38,16 @@ certificatesResolvers:
               - "8.8.8.8:53"
         propagation:
           delayBeforeChecks: 10
-
+ingressRoute:
+  dashboard:
+    enabled: true
+    routes:
+      - match: "(PathPrefix(`/dashboard`) || PathPrefix(`/api`))"
+        kind: Rule
+        services:
+          - name: api@internal
+            kind: TraefikService
+       
 persistence:
   enabled: true
   name: acme
