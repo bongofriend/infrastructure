@@ -1,0 +1,8 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+    name: {{ storage_class.name }}
+provisioner: driver.longhorn.io
+parameters:
+    numberOfReplicas: '{{ storage_class.replicas }}'
+    staleReplicaTimeout: '{{ storage_class.state_replica_timeout | default(30) }}'

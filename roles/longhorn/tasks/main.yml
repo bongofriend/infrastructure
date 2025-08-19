@@ -1,0 +1,26 @@
+- name: Include Longhorn Preflight
+  ansible.builtin.include_tasks:
+    file: preflight.yml
+    apply:
+      tags:
+        - setup_longhorn_preflight
+  tags:
+    - setup_longhorn_preflight
+
+- name: Include Setup Longhorn
+  ansible.builtin.include_tasks:
+    file: setup.yml
+    apply:
+      tags:
+        - setup_longhorn
+  tags:
+    - setup_longhorn
+
+- name: Include Storage classes
+  ansible.builtin.include_tasks:
+    file: storage_class.yml
+    apply:
+      tags:
+        - setup_longhorn_storage_classes
+  tags:
+    - setup_longhorn_storage_classes

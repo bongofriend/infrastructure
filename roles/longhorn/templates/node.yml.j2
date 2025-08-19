@@ -1,0 +1,18 @@
+apiVersion: longhorn.io/v1beta2
+kind: Node
+metadata:
+  name: {{ node.name }}
+  namespace: {{ longhorn_config.namespace }}
+spec:
+  tags:
+{% for label in node.node_labels %}
+    - {{ label }}
+{% endfor %}
+  disks:
+{% for disk in node.disks %}
+    {{ disk.disk_name }}:
+      tags:
+{% for label in disk.disk_labels %}
+        - {{ label }}
+{% endfor %}
+{% endfor %}

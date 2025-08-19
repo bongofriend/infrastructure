@@ -1,0 +1,15 @@
+- name: Download longhornctl script
+  ansible.builtin.uri:
+    url: https://github.com/longhorn/cli/releases/download/v1.9.1/longhornctl-linux-amd64
+    dest: /usr/local/bin/longhornctl
+    force: true
+    owner: root
+    group: root
+    mode: '0744'
+
+- name: Install Longhorn dependecies
+  changed_when: false
+  ansible.builtin.command:
+    longhornctl install preflight
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml

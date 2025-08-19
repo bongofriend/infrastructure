@@ -1,0 +1,15 @@
+- name: "Patch existing Longhorn nodes with node and disk labels"
+  loop: "{{ longhorn_config.nodes }}"
+  loop_control:
+    loop_var: node
+  kubernetes.core.k8s:
+    state: patched
+    definition: "{{ lookup('template', 'node.yml.j2') | from_yaml }}"
+
+- name: "Create Longhorn StorageClass {{ storage_class.name }}"
+  loop: "{{ longhorn_config.storage_classes }}"
+  loop_control:
+    loop_var: storage_class
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'storage_class.yml.j2') | from_yaml }}"
