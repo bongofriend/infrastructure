@@ -42,3 +42,22 @@
           tags: setup_keepalived
       tags:
         - setup_keepalived
+
+    - name: Add node labels
+      changed_when: false
+      when: k3s_nodes_server_ip == system_ip
+      ansible.builtin.command:
+        "kubectl label nodes {{ item.node }} {{ item.labels | join(' ') }}"
+      loop:
+        - node: bongo-primary
+          labels:
+            - bongofriend/is-media-node=true
+            - bongofriend/is-application-node=true
+        - node: bongo-secondary
+          labels:
+            - bongofriend/is-application-node=true
+        - node: bongo-teritary
+          labels:
+            - bongofriend/is-application-node=true
+      tags:
+        - setup_k3s_node_labels
