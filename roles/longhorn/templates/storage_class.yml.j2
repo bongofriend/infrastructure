@@ -6,3 +6,5 @@ provisioner: driver.longhorn.io
 parameters:
     numberOfReplicas: '{{ storage_class.replicas }}'
     staleReplicaTimeout: '{{ storage_class.state_replica_timeout | default(30) }}'
+    diskSelector: '{{ storage_class.disk_selector }}'
+    nodeSelector: '{{ storage_class.node_selector }}'

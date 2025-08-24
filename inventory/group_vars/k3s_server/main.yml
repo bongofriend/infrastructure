@@ -35,16 +35,12 @@ longhorn_config:
   storage_classes:
     - name: longhorn-application
       replicas: 3
-      disk_labels: 
-        - application-node
-      node_labels:
-        - application-node
+      disk_selector: application-node
+      node_selector: application-node
     - name: longhorn-media
       replicas: 1
-      disk_labels:
-        - media-node
-      node_labels:
-        - media-node
+      disk_selector: media-node
+      node_selector: media-node
   nodes:
     - name: bongo-primary
       node_labels:
