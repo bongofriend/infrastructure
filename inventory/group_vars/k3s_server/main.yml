@@ -44,19 +44,19 @@ longhorn_config:
   nodes:
     - name: bongo-primary
       node_labels:
-        - media-node
         - application-node
       disks:
         - disk_name: default-disk-a6d181723f002995
           disk_labels:
-            - media-node
             - application-node
     - name: bongo-secondary
       node_labels:
+        - media-node
         - application-node
       disks:
         - disk_name: default-disk-e1715271b9f89edb
           disk_labels:
+            - media-node
             - application-node
     - name: bongo-teritary
       node_labels:

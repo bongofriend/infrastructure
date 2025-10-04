@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Node
+metadata:
+  name: {{ item.name }}
+  labels:
+{% for i in item.labels %}
+    {{ i.name }}: "{{ i.value | string }}"
+{% endfor %}

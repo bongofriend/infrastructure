@@ -1,6 +1,7 @@
 - name: Setup k3s cluster
   hosts: k3s_nodes
   become: true
+  gather_facts: false
   tasks:
     - name: Include k3s node setup
       ansible.builtin.include_role:
@@ -43,21 +44,10 @@
       tags:
         - setup_keepalived
 
-    - name: Add node labels
-      changed_when: false
-      when: k3s_nodes_server_ip == system_ip
-      ansible.builtin.command:
-        "kubectl label nodes {{ item.node }} {{ item.labels | join(' ') }}"
-      loop:
-        - node: bongo-primary
-          labels:
-            - bongofriend/is-media-node=true
-            - bongofriend/is-application-node=true
-        - node: bongo-secondary
-          labels:
-            - bongofriend/is-application-node=true
-        - node: bongo-teritary
-          labels:
-            - bongofriend/is-application-node=true
+    - name: Setup k3s node labels
+      ansible.builtin.include_role:
+        name: k3s-labels
+        apply:
+          tags: setup_k3s_node_labels
       tags:
         - setup_k3s_node_labels

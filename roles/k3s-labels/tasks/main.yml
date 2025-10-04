@@ -1,0 +1,10 @@
+- name: Add k3s node labels
+  when: k3s_nodes_server_ip == system_ip
+  loop: "{{ k3s_node_labels }}"
+  kubernetes.core.k8s:
+    state: patched
+    name: "{{ item.name }}"
+    kind: Node
+    definition: "{{ lookup('template', 'node_label.yaml.j2') | from_yaml }}"
+  tags:
+    - setup_k3s_node_labels

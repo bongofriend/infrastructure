@@ -6,7 +6,7 @@ k3s_nodes_server_ip: 192.168.2.180
 
 k3s_nodes_agent_ips:
   - 192.168.2.177
-  - 192.168.2.53
+  - 192.168.2.52
 
 k3s_nodes_server_args:
   - --disable=traefik
@@ -21,3 +21,19 @@ keepalived:
   virtual_ip: 192.168.2.240
   master_ip: "{{ k3s_nodes_server_ip }}"
   participants: "{{ k3s_nodes_agent_ips }}"
+
+k3s_node_labels:
+  - name: bongo-primary
+    labels:
+      - name: bongofriend/is-application-node
+        value: "true"
+  - name: bongo-secondary
+    labels:
+      - name: bongofriend/is-application-node
+        value: "true"
+      - name: bongofriend/is-media-node
+        value: "true"
+  - name: bongo-teritary
+    labels:
+      - name: bongofriend/is-application-node
+        value: "true"
