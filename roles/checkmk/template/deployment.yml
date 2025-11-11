@@ -1,0 +1,39 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkmk-dashboard
+  namespace: "{{ checkmk_config.namespace }}"
+  labels:
+    app: checkmk-dashboard
+spec:
+  selector:
+    matchLabels:
+      app: checkmk-dashboard
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: checkmk-dashboard
+    spec:
+      containers:
+      - name: checkmk-dashboard
+        image: "{{ checkmk_config.image }}"
+        env:
+        - name: CMK_PASSWORD
+          value: "{{ checkmk_config.admin_password }}"
+        - name: TZ
+          value: Europe/Berlin
+        ports:
+        - containerPort: 5000
+        - containerPort: 8000
+        - containerPort: 80
+        volumeMounts:
+        - name: tmpfs-volume
+          mountPath: /opt/omd/sites/cmk/tmp
+      volumes:
+      - name: tmpfs-volume
+        emptyDir:
+          medium: Memory
+          sizeLimit: 512Mi
+      restartPolicy: Always

@@ -1,0 +1,5 @@
+- name: Setup install checkmk agents
+  ansible.builtin.import_tasks: install.yml
+
+- name: Setup checkmk agent config
+  ansible.builtin.include_tasks: config.yml

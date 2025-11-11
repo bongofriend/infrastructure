@@ -1,0 +1,6 @@
+- name: Setup checkmk agents
+  hosts: servers
+  become: true
+  gather_facts: false
+  roles:
+    - checkmk-agents

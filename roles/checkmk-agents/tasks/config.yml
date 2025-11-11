@@ -1,0 +1,25 @@
+- name: Create checkmk config directory
+  ansible.builtin.file:
+    path: /etc/check_mk
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Copy checkmk config
+  ansible.builtin.copy:
+    src: check_mk_agent.conf
+    dest: /etc/check_mk/check_mk_agent.conf
+    mode: '0700'
+    owner: root
+    group: root
+
+- name: Start check-mk-agent-async systemd service
+  ansible.builtin.systemd_service:
+    name: check-mk-agent-async.service
+    state: restarted
+
+- name: Start check-mk-agent.socket systemd service
+  ansible.builtin.systemd_service:
+    name: check-mk-agent.socket
+    state: restarted

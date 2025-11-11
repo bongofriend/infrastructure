@@ -1,0 +1,36 @@
+# Add hosts to checkmk before starting the agent
+- name: Create checkmk-agent directory
+  ansible.builtin.file:
+    path: "{{ checkmk_agent_working_directory }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Download agent from checkmk instance
+  ansible.builtin.get_url:
+    url: "{{ checkmk_agent_download_url }}"
+    dest: "{{ checkmk_agent_working_directory }}/agent.deb"
+    mode: '0700'
+
+- name: Download agent-cli from checkmk instance
+  ansible.builtin.get_url:
+    url: "{{ checkmk_agent_cli_download_url }}"
+    dest: /usr/local/bin/checkmk-agent-cli
+    mode: '0700'
+
+- name: Install checkmk-agent
+  ansible.builtin.apt:
+    deb: "{{ checkmk_agent_working_directory }}/agent.deb"
+
+- name: Start check-mk-agent-async systemd service
+  ansible.builtin.systemd_service:
+    name: check-mk-agent-async.service
+    state: started
+    enabled: true
+
+- name: Start check-mk-agent.socket systemd service
+  ansible.builtin.systemd_service:
+    name: check-mk-agent.socket
+    state: started
+    enabled: true

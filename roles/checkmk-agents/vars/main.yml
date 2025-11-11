@@ -1,0 +1,4 @@
+checkmk_instance: localhost
+checkmk_port: 32039
+checkmk_agent_download_url: https://checkmk.tail89a94d.ts.net/cmk/check_mk/agents/check-mk-agent_2.3.0p39-1_all.deb
+checkmk_agent_cli_download_url: https://checkmk.tail89a94d.ts.net/cmk/check_mk/agents/linux/cmk-agent-ctl

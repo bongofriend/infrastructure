@@ -1,0 +1,16 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: checkmk-dashboard-ingress
+  namespace: "{{ checkmk_config.namespace }}"
+spec:
+  ingressClassName: tailscale
+  tls:
+  - hosts:
+    - checkmk
+  defaultBackend:
+    service:
+      name: checkmk-dashboard-service
+      port:
+        number: 5000

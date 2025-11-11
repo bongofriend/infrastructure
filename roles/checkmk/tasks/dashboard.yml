@@ -1,0 +1,20 @@
+---
+- name: Create deployment
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'template/deployment.yml') | from_yaml }}"
+
+- name: Create service
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'template/service.yml') | from_yaml }}"
+
+- name: Create Nodeport
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'template/nodeport.yml') | from_yaml }}"
+
+- name: Create tailscale ingress
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'template/ingress.yml') | from_yaml }}"

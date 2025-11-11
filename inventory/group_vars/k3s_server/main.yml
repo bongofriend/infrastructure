@@ -33,35 +33,42 @@ longhorn_config:
   namespace: longhorn
   data_path: /opt/data
   storage_classes:
-    - name: longhorn-application
-      replicas: 3
-      disk_selector: application-node
-      node_selector: application-node
-    - name: longhorn-media
-      replicas: 1
-      disk_selector: media-node
-      node_selector: media-node
+  - name: longhorn-application
+    replicas: 3
+    disk_selector: application-node
+    node_selector: application-node
+  - name: longhorn-media
+    replicas: 1
+    disk_selector: media-node
+    node_selector: media-node
   nodes:
-    - name: bongo-primary
-      node_labels:
-        - application-node
-      disks:
-        - disk_name: default-disk-a6d181723f002995
-          disk_labels:
-            - application-node
-    - name: bongo-secondary
-      node_labels:
-        - media-node
-        - application-node
-      disks:
-        - disk_name: default-disk-e1715271b9f89edb
-          disk_labels:
-            - media-node
-            - application-node
-    - name: bongo-teritary
-      node_labels:
-        - application-node
-      disks:
-        - disk_name: default-disk-54dc0cc8bcc0eefe
-          disk_labels:
-            - application-node
+  - name: bongo-primary
+    node_labels:
+    - application-node
+    disks:
+    - disk_name: default-disk-a6d181723f002995
+      disk_labels:
+      - application-node
+  - name: bongo-secondary
+    node_labels:
+    - media-node
+    - application-node
+    disks:
+    - disk_name: default-disk-e1715271b9f89edb
+      disk_labels:
+      - media-node
+      - application-node
+  - name: bongo-teritary
+    node_labels:
+    - application-node
+    disks:
+    - disk_name: default-disk-54dc0cc8bcc0eefe
+      disk_labels:
+      - application-node
+
+checkmk_config:
+  namespace: checkmk
+  image: checkmk/check-mk-raw:2.3.0-latest
+  admin_password: "{{ vault_checkmk_admin_password }}"
+  release_name: checkmk
+  chart_version: v1.7.0

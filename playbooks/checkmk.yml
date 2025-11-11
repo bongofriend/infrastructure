@@ -1,0 +1,7 @@
+- name: Setup checkmk
+  hosts: k3s_server
+  gather_facts: false
+  become: true
+  roles:
+    - checkmk
+
