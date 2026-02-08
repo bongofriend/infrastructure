@@ -21,13 +21,13 @@
 
 - name: Add Helm keyring
   ansible.builtin.copy:
-    src: files/helm.asc
-    dest: /etc/apt/keyrings/helm.asc
+    src: files/helm.gpg
+    dest: /usr/share/keyrings/helm.gpg
     mode: '0755'
 
 - name: Add Helm APT repository
   ansible.builtin.apt_repository:
-    repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/helm.asc] https://baltocdn.com/helm/stable/debian/ all main"
+    repo: "deb [signed-by=/usr/share/keyrings/helm.gpg] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main"
 
 - name: Install Helm
   ansible.builtin.apt:

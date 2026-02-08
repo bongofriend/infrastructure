@@ -22,6 +22,14 @@
         K3S_TOKEN: "{{ vault_k3s_token }}"
       tags:
         - setup_k3s_server
+    - name: Restart k3s-server service
+      become: true
+      when: k3s_nodes_server_ip == system_ip
+      ansible.builtin.systemd_service:
+        name: k3s.service
+        state: restarted
+      tags:
+        - setup_k3s_server
 
     - name: Init k3s agents
       when: system_ip in k3s_nodes_agent_ips
@@ -33,6 +41,14 @@
         INSTALL_K3S_VERSION: "{{ k3s_nodes_version }}"
         K3S_TOKEN: "{{ vault_k3s_token }}"
         K3S_URL: "https://{{ k3s_nodes_server_ip }}:6443"
+      tags:
+        - setup_k3s_agents
+
+    - name: Restart k3s-agent service
+      when: system_ip in k3s_nodes_agent_ips
+      ansible.builtin.systemd_service:
+        name: k3s-agent.service
+        state: restarted
       tags:
         - setup_k3s_agents
 
